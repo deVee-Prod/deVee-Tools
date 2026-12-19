@@ -277,47 +277,38 @@ export default function FileConverterApp() {
 
           {!isActive ? (
             /* ─────────────── UPLOAD STATE ─────────────── */
-            <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-6 sm:px-10">
-              <div className="px-2.5 py-1 rounded-[4px] bg-[#040407]/80 border border-white/[0.11] text-[10px] sm:text-[11px] text-white/60 tracking-wide mb-5">
-                <span className="text-red-400 mr-1.5">•</span>
-                WAV → MP3 320k · PNG → PDF · Batch Ready
-              </div>
+            <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-5 sm:px-10">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/icon-sm.webp"
+                alt="File Converter"
+                width={48}
+                height={48}
+                decoding="async"
+                className="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover mb-4 select-none"
+              />
 
-              <h1 className="text-[32px] sm:text-[52px] md:text-[58px] font-medium tracking-[-0.035em] leading-[1.05] text-white max-w-[680px]">
-                <span className="hidden sm:inline">
-                  Convert Audio &amp; Files
-                  <br />
-                  in One{' '}
-                  <span className="font-editorial font-normal text-[58px] md:text-[66px] tracking-normal text-red-50">
-                    Drop
-                  </span>
-                </span>
-                <span className="sm:hidden">
-                  Convert Files in
-                  <br />
-                  One{' '}
-                  <span className="font-editorial font-normal text-[38px] tracking-normal text-red-50">
-                    Drop
-                  </span>
+              <h1 className="text-[32px] sm:text-[50px] md:text-[56px] font-medium tracking-[-0.035em] leading-[1.06] text-white">
+                File{' '}
+                <span className="font-editorial font-normal text-[38px] sm:text-[56px] md:text-[64px] tracking-normal text-red-50">
+                  Converter
                 </span>
               </h1>
 
-              <p className="mt-3.5 text-[12px] sm:text-[14px] text-white/45 max-w-[440px] leading-relaxed">
-                Studio 320kbps MP3, WAV, FLAC, PNG, JPG, WebP, PDF, and video conversions — batch support, 100% private in browser.
+              <p className="mt-2.5 text-[12px] sm:text-[14px] text-white/45 max-w-[290px] sm:max-w-[380px] leading-snug">
+                Audio, image, video &amp; PDF.
               </p>
 
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="mt-7 px-6 py-2.5 rounded-[5px] bg-[#ef4444] hover:bg-[#f87171] active:bg-[#dc2626] text-white text-[13px] font-medium tracking-[-0.01em] transition-colors cursor-pointer"
+                className="mt-6 px-6 py-2.5 rounded-[5px] bg-[#ef4444] hover:bg-[#f87171] active:bg-[#dc2626] text-white text-[13px] font-medium tracking-[-0.01em] transition-colors cursor-pointer"
               >
                 Choose files
               </button>
 
-              <p className="mt-4 font-mono text-[10px] tracking-[0.14em] uppercase text-white/30">
-                {isDraggingFile
-                  ? 'Drop files to add to queue'
-                  : 'AUDIO · IMAGE · VIDEO · PDF — single or batch drop'}
+              <p className="mt-3.5 font-mono text-[9.5px] sm:text-[10px] tracking-[0.12em] uppercase text-white/30">
+                {isDraggingFile ? 'Drop files to add' : 'WAV · MP3 · PNG · JPG · PDF'}
               </p>
             </div>
           ) : (
@@ -393,7 +384,7 @@ export default function FileConverterApp() {
                   return (
                     <div
                       key={item.id}
-                      className="rounded-[6px] bg-[#0b0b0f]/92 border border-white/[0.1] p-3.5 sm:p-4 space-y-3"
+                      className="rounded-[6px] bg-[#0b0b0f]/92 border border-white/[0.1] p-3 sm:p-4 space-y-2.5"
                     >
                       <div className="flex items-center justify-between gap-3">
                         <div className="flex items-center gap-2.5 min-w-0">
