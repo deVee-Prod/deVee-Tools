@@ -1,44 +1,98 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { DriftingGridBackground } from './components/DriftingGridBackground';
-import { ToolHeader } from './components/ToolHeader';
+import { DriftingGridBackground } from "./components/DriftingGridBackground";
+import { ToolHeader } from "./components/ToolHeader";
 
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-editorial",
+  display: "swap",
+});
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const SITE_URL = "https://file-converter.devee-music.com";
 
 export const metadata: Metadata = {
-  title: "File Converter",
-  description: "Convert files easily: PNG to PDF, WAV to MP3, and much more.",
-    icons: [
-    { rel: 'icon', url: '/favicon-v2.ico' },
-    { rel: 'icon', url: '/favicon-48-v2.png', sizes: '48x48', type: 'image/png' },
-    { rel: 'icon', url: '/favicon-32-v2.png', sizes: '32x32', type: 'image/png' },
-    { rel: 'icon', url: '/favicon-192-v2.png', sizes: '192x192', type: 'image/png' },
-    { rel: 'icon', url: '/favicon-512-v2.png', sizes: '512x512', type: 'image/png' },
-    { rel: 'apple-touch-icon', url: '/favicon-512-v2.png', sizes: '512x512', type: 'image/png' },
+  metadataBase: new URL(SITE_URL),
+  title: "File Converter — Free WAV to MP3 320k, PNG to PDF & Media Converter | deVee",
+  description:
+    "Convert WAV to 320kbps MP3, FLAC, M4A, PNG to JPG/WebP/PDF, and video formats instantly in your browser. Batch conversion, zero uploads, 100% private.",
+  keywords: [
+    "wav to mp3 320kbps",
+    "free audio converter online",
+    "png to pdf converter",
+    "webp to jpg converter",
+    "mp4 to mp3 browser",
+    "batch file converter free",
+    "deVee tools",
+  ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: SITE_URL,
+    siteName: "File Converter by deVee",
+    title: "File Converter — WAV to MP3 320k, PNG to PDF & Media Converter",
+    description:
+      "Fast in-browser audio, image, video, and PDF converter with batch queue support and zero server uploads.",
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "File Converter by deVee" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "File Converter — Free In-Browser Audio, Image & PDF Converter",
+    description: "WAV to 320kbps MP3, PNG to PDF, WebP, FLAC, and more — 100% private in browser.",
+    images: ["/twitter-image.png"],
+  },
+  icons: [
+    { rel: "icon", url: "/favicon-v2.ico" },
+    { rel: "icon", url: "/favicon-48-v2.png", sizes: "48x48", type: "image/png" },
+    { rel: "icon", url: "/favicon-32-v2.png", sizes: "32x32", type: "image/png" },
+    { rel: "icon", url: "/favicon-192-v2.png", sizes: "192x192", type: "image/png" },
+    { rel: "icon", url: "/favicon-512-v2.png", sizes: "512x512", type: "image/png" },
+    { rel: "apple-touch-icon", url: "/favicon-512-v2.png", sizes: "512x512", type: "image/png" },
+  ],
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      name: "File Converter",
+      url: SITE_URL,
+      applicationCategory: "UtilitiesApplication",
+      operatingSystem: "Any (Web Browser)",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      description:
+        "Free browser-based batch file converter for WAV to 320kbps MP3, FLAC, PNG, JPG, WebP, PDF, and video files powered by FFmpeg WebAssembly.",
+      creator: { "@type": "Organization", name: "deVee Studio", url: "https://www.devee-music.com" },
+    },
   ],
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="he" dir="rtl">
+    <html
+      lang="en"
+      className={`h-full ${inter.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
+    >
       <head>
-        <script src="/coi-serviceworker.js" defer></script>
+        <script src="/coi-serviceworker.js" defer />
       </head>
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased relative min-h-full flex flex-col`}>
+      <body className="antialiased relative min-h-full flex flex-col bg-black text-white">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <DriftingGridBackground />
         <div className="relative z-10 flex flex-col min-h-full">
           <ToolHeader />
