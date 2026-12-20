@@ -303,7 +303,7 @@ export default function FileConverterApp() {
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
-                className="group mt-6 px-6 py-2.5 rounded-[5px] bg-gradient-to-b from-[#f87171] to-[#dc2626] hover:from-[#fca5a5] hover:to-[#ef4444] border border-red-200/35 text-white text-[13px] font-semibold tracking-[-0.01em] shadow-[inset_0_1px_0_rgba(255,255,255,0.34),0_2px_0_rgba(0,0,0,0.55),0_10px_22px_rgba(0,0,0,0.55)] hover:-translate-y-[1px] active:translate-y-[1px] active:shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] transition-all duration-150 cursor-pointer flex items-center gap-2"
+                className="group mt-6 px-6 py-2.5 rounded-[5px] bg-gradient-to-b from-[#fca5a5] to-[#ef4444] hover:from-[#fecaca] hover:to-[#f87171] border border-red-100/45 text-black text-[13px] font-semibold tracking-[-0.01em] shadow-[inset_0_1px_0_rgba(255,255,255,0.48),0_2px_0_rgba(0,0,0,0.55),0_10px_22px_rgba(0,0,0,0.55)] hover:-translate-y-[1px] active:translate-y-[1px] active:shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] transition-all duration-150 cursor-pointer flex items-center gap-2"
               >
                 <Upload className="w-4 h-4 stroke-[2.2] transition-transform duration-150 group-hover:-translate-y-[1px]" />
                 Choose files
@@ -351,7 +351,7 @@ export default function FileConverterApp() {
                     type="button"
                     disabled={isBatchRunning || pendingCount === 0}
                     onClick={handleConvertAll}
-                    className="hidden md:flex items-center gap-1.5 px-4 py-1.5 rounded-[5px] bg-[#ef4444] hover:bg-[#f87171] active:bg-[#dc2626] text-white text-[12px] font-medium transition-colors cursor-pointer disabled:opacity-45"
+                    className="hidden md:flex items-center gap-1.5 px-4 py-1.5 rounded-[5px] bg-[#f87171] hover:bg-[#fca5a5] active:bg-[#ef4444] text-black text-[12px] font-semibold transition-colors cursor-pointer disabled:opacity-45"
                   >
                     {isBatchRunning ? (
                       <>
@@ -482,7 +482,7 @@ export default function FileConverterApp() {
                 type="button"
                 disabled={isBatchRunning || pendingCount === 0}
                 onClick={handleConvertAll}
-                className="md:hidden w-full py-2.5 rounded-[5px] bg-[#ef4444] active:bg-[#dc2626] text-white text-[12px] font-medium flex items-center justify-center gap-1.5 disabled:opacity-45"
+                className="md:hidden w-full py-2.5 rounded-[5px] bg-[#f87171] active:bg-[#ef4444] text-black text-[12px] font-semibold flex items-center justify-center gap-1.5 disabled:opacity-45"
               >
                 {isBatchRunning ? (
                   <>
