@@ -21,6 +21,17 @@
   ],
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": ".*\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://file-converter.devee-music.com/",
+      "statusCode": 301
+    },
+    {
       "source": "/:path*",
       "has": [
         {
