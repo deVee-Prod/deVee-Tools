@@ -21,7 +21,7 @@ const SITE_URL = "https://file-converter.devee-music.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "File Converter — WAV to MP3 320k & PNG to PDF Free | deVee",
+  title: "File Converter — Free WAV to MP3 320k & PNG to PDF",
   description:
     "Convert WAV to 320kbps MP3, FLAC, M4A, PNG to WebP/JPG/PDF, and video formats directly in your browser. Fast batch conversion, zero uploads, 100% private.",
   keywords: [
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: SITE_URL,
-    siteName: "File Converter by deVee",
+    siteName: "File Converter",
     title: "File Converter — WAV to MP3 320k, PNG to PDF & Media Converter",
     description:
       "Fast in-browser audio, image, video, and PDF converter with batch queue support and zero server uploads.",
