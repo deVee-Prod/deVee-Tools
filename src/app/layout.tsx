@@ -21,9 +21,9 @@ const SITE_URL = "https://file-converter.devee-music.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "File Converter — Free WAV to MP3 320k, PNG to PDF & Media Converter | deVee",
+  title: "File Converter — WAV to MP3 320k & PNG to PDF Free | deVee",
   description:
-    "Convert WAV to 320kbps MP3, FLAC, M4A, PNG to JPG/WebP/PDF, and video formats instantly in your browser. Batch conversion, zero uploads, 100% private.",
+    "Convert WAV to 320kbps MP3, FLAC, M4A, PNG to WebP/JPG/PDF, and video formats directly in your browser. Fast batch conversion, zero uploads, 100% private.",
   keywords: [
     "wav to mp3 320kbps",
     "free audio converter online",
@@ -72,17 +72,68 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "SoftwareApplication",
-      name: "File Converter",
-      url: SITE_URL,
-      applicationCategory: "UtilitiesApplication",
-      operatingSystem: "Any (Web Browser)",
-      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-      description:
-        "Free browser-based batch file converter for WAV to 320kbps MP3, FLAC, PNG, JPG, WebP, PDF, and video files powered by FFmpeg WebAssembly.",
-      creator: { "@type": "Organization", name: "deVee Studio", url: "https://www.devee-music.com" },
+      "@type": "WebSite",
+      "@id": "https://file-converter.devee-music.com/#website",
+      "name": "deVee Music",
+      "alternateName": "File Converter by deVee",
+      "url": "https://file-converter.devee-music.com/"
     },
-  ],
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://file-converter.devee-music.com/#app",
+      "name": "File Converter",
+      "url": "https://file-converter.devee-music.com/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (Web Browser)",
+      "browserRequirements": "Requires modern HTML5 browser",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Convert WAV to 320kbps MP3, FLAC, M4A, PNG to WebP/JPG/PDF, and video formats directly in your browser. Fast batch conversion, zero uploads, 100% private.",
+      "featureList": [
+        "Convert WAV to 320kbps MP3, FLAC, M4A, OGG, and AIFF audio",
+        "Convert PNG, JPG, WebP, and HEIC images to WebP, JPG, PNG, or PDF",
+        "Extract audio from MP4/MOV video or transcode video formats in browser",
+        "Batch file queue powered by local FFmpeg WebAssembly",
+        "Zero uploads, zero file limits, 100% private client-side conversion"
+      ],
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "deVee Music",
+        "url": "https://www.devee-music.com/"
+      },
+      "creator": {
+        "@type": "Organization",
+        "name": "deVee Studio",
+        "url": "https://www.devee-music.com"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://file-converter.devee-music.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I convert WAV to 320kbps MP3 without uploading my song?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Drop your WAV files into File Converter and choose MP3 (320kbps). Conversion runs 100% locally inside your browser using FFmpeg WebAssembly so unreleased tracks never leave your computer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I convert multiple PNG images or audio files at once?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. File Converter supports batch queues for audio (WAV, MP3, FLAC, M4A), images (PNG, JPG, WebP to PDF), and video files completely free."
+          }
+        }
+      ]
+    }
+  ]
 };
 
 export default function RootLayout({
